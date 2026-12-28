@@ -52,7 +52,7 @@ else
   git clone "$REPO_URL" "$APP_DIR"
 fi
 
-cd "$APP_DIR/project2/disc-tracking-software"
+cd "$APP_DIR/web"
 
 # ---- Environment File ----
 if [ ! -f .env.local ]; then
@@ -76,7 +76,7 @@ ALLOWED_ORIGINS=https://flightiq.pro
 ENVEOF
   echo ""
   echo "  *** EDIT .env.local WITH YOUR REAL SECRETS BEFORE CONTINUING ***"
-  echo "  nano ${APP_DIR}/project2/disc-tracking-software/.env.local"
+  echo "  nano ${APP_DIR}/web/.env.local"
   echo ""
   read -rp "Press Enter after editing .env.local..."
 fi
@@ -88,17 +88,20 @@ npm run build
 
 # ---- Build Go Backend ----
 echo "==> Building Go backend..."
-cd app/api/go
-go build -o disc-tracking .
-cd ../../..
+cd ../server
+go build -o bin/disc-tracking ./cmd/api-local
+cd ..
 
 # ---- Create log directory ----
 mkdir -p logs
 
+# The API reads its own env file
+cp web/.env.local server/.env.local
+
 # ---- Start with PM2 ----
 echo "==> Starting services with PM2..."
 pm2 delete all 2>/dev/null || true
-pm2 start ecosystem.config.cjs
+pm2 start deploy/ecosystem.config.cjs
 pm2 save
 
 # Auto-start on reboot

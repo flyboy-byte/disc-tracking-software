@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"project2/disc-tracking-software/backend/pb"
+	"project2/disc-tracking-software/pb"
 
 	"github.com/gin-gonic/gin"
 	"google.golang.org/protobuf/proto"

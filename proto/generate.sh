@@ -8,13 +8,16 @@ set -e
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 PROJECT_ROOT="$SCRIPT_DIR/.."
 PROTO_DIR="$PROJECT_ROOT/proto"
-GO_OUT_DIR="$PROJECT_ROOT/app/api/go/pb"
-TS_OUT_DIR="$PROJECT_ROOT/lib/pb"
+GO_OUT_DIR="$PROJECT_ROOT/server/pb"
+TS_OUT_DIR="$PROJECT_ROOT/web/lib/pb"
 
 echo "📦 Generating Protobuf code..."
 echo "Proto directory: $PROTO_DIR"
 echo "Go output: $GO_OUT_DIR"
 echo "TS output: $TS_OUT_DIR"
+
+# protoc-gen-ts comes from the web app's dependencies.
+export PATH="$PROJECT_ROOT/web/node_modules/.bin:$PATH"
 
 # Ensure common Go bin path is available for protoc plugins.
 if [ -d "$HOME/go/bin" ]; then

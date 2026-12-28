@@ -5,10 +5,10 @@ REM This script generates Go and TypeScript code from proto files
 setlocal enabledelayedexpansion
 
 set SCRIPT_DIR=%~dp0
-set PROJECT_ROOT=%SCRIPT_DIR%..\..
+set PROJECT_ROOT=%SCRIPT_DIR%..
 set PROTO_DIR=%PROJECT_ROOT%\proto
-set GO_OUT_DIR=%PROJECT_ROOT%\app\api\go\pb
-set TS_OUT_DIR=%PROJECT_ROOT%\lib\pb
+set GO_OUT_DIR=%PROJECT_ROOT%\server\pb
+set TS_OUT_DIR=%PROJECT_ROOT%\web\lib\pb
 
 echo 📦 Generating Protobuf code...
 echo Proto directory: %PROTO_DIR%
@@ -19,6 +19,7 @@ REM Create output directories
 if not exist "%GO_OUT_DIR%" mkdir "%GO_OUT_DIR%"
 if not exist "%TS_OUT_DIR%" mkdir "%TS_OUT_DIR%"
 
+set PATH=%PROJECT_ROOT%\web\node_modules\.bin;%PATH%
 REM Generate Go code
 echo 🔨 Generating Go code from .proto files...
 cd /d "%PROTO_DIR%"
